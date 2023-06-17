@@ -112,3 +112,56 @@ Allocated resources:
   hugepages-1Gi      0 (0%)     0 (0%)
   hugepages-2Mi      0 (0%)     0 (0%)
 Events:              <none></pre>
+
+
+on the controller node (Mini1) run the command:
+<pre lang=bash>microk8s add-node</pre>
+
+the response will be similar to this:
+
+<pre>prodgers@mini1:~$ microk8s add-node
+From the node you wish to join to this cluster, run the following:
+microk8s join 10.0.0.118:25000/7f3a3316a288f4a7e163d3adeaaf2209/0e9f48a7fcf4
+
+Use the '--worker' flag to join a node as a worker not running the control plane, eg:
+microk8s join 10.0.0.118:25000/7f3a3316a288f4a7e163d3adeaaf2209/0e9f48a7fcf4 --worker
+
+If the node you are adding is not reachable through the default interface you can use one of the following:
+microk8s join 10.0.0.118:25000/7f3a3316a288f4a7e163d3adeaaf2209/0e9f48a7fcf4
+microk8s join 2601:282:177f:3d40::febf:25000/7f3a3316a288f4a7e163d3adeaaf2209/0e9f48a7fcf4
+microk8s join 2601:282:177f:3d40:8e85:90ff:fef1:7c0a:25000/7f3a3316a288f4a7e163d3adeaaf2209/0e9f48a7fcf4</pre>
+
+follow the directions in the output on each of the other nodes.  I had to re-run the add-node before each node and it generated separate tokens.  I originally tried to use the same join command on both nodes and it worked on the first and generated a 500 error on the second with an invalid token error.
+
+Once they were added I ran the status command on the controller (Mini1)
+
+<pre>prodgers@mini1:~$ microk8s status
+microk8s is running
+high-availability: yes
+  datastore master nodes: 10.0.0.118:19001 10.0.0.233:19001 10.0.0.124:19001
+  datastore standby nodes: none
+addons:
+  enabled:
+    dns                  # (core) CoreDNS
+    ha-cluster           # (core) Configure high availability on the current node
+    helm                 # (core) Helm - the package manager for Kubernetes
+    helm3                # (core) Helm 3 - the package manager for Kubernetes
+  disabled:
+    cert-manager         # (core) Cloud native certificate management
+    community            # (core) The community addons repository
+    dashboard            # (core) The Kubernetes dashboard
+    gpu                  # (core) Automatic enablement of Nvidia CUDA
+    host-access          # (core) Allow Pods connecting to Host services smoothly
+    hostpath-storage     # (core) Storage class; allocates storage from host directory
+    ingress              # (core) Ingress controller for external access
+    kube-ovn             # (core) An advanced network fabric for Kubernetes
+    mayastor             # (core) OpenEBS MayaStor
+    metallb              # (core) Loadbalancer for your Kubernetes cluster
+    metrics-server       # (core) K8s Metrics Server for API access to service metrics
+    minio                # (core) MinIO object storage
+    observability        # (core) A lightweight observability stack for logs, traces and metrics
+    prometheus           # (core) Prometheus operator for monitoring and logging
+    rbac                 # (core) Role-Based Access Control for authorisation
+    registry             # (core) Private image registry exposed on localhost:32000
+    storage              # (core) Alias to hostpath-storage add-on, deprecated
+prodgers@mini1:~$</pre>
