@@ -33,3 +33,82 @@ mini2                      : ok=4    changed=3    unreachable=0    failed=0    s
 mini3                      : ok=4    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 
 philiprodgers@Philips-M2-MacBook-Pro ansible %</pre>
+
+Log out of any shells and log back in and run:
+
+<pre lang=bash>microk8s kubectl describe node</pre>
+
+That should give you a description of all the nodes similar to this:
+
+<pre>Name:               mini3
+Roles:              <none>
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=mini3
+                    kubernetes.io/os=linux
+                    microk8s.io/cluster=true
+                    node.kubernetes.io/microk8s-controlplane=microk8s-controlplane
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    projectcalico.org/IPv4Address: 10.0.0.124/24
+                    projectcalico.org/IPv4VXLANTunnelAddr: 10.1.211.0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Sat, 17 Jun 2023 16:43:01 +0000
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  mini3
+  AcquireTime:     <unset>
+  RenewTime:       Sat, 17 Jun 2023 16:58:41 +0000
+Conditions:
+  Type                 Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----                 ------  -----------------                 ------------------                ------                       -------
+  NetworkUnavailable   False   Sat, 17 Jun 2023 16:43:58 +0000   Sat, 17 Jun 2023 16:43:58 +0000   CalicoIsUp                   Calico is running on this node
+  MemoryPressure       False   Sat, 17 Jun 2023 16:54:49 +0000   Sat, 17 Jun 2023 16:43:01 +0000   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure         False   Sat, 17 Jun 2023 16:54:49 +0000   Sat, 17 Jun 2023 16:43:01 +0000   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure          False   Sat, 17 Jun 2023 16:54:49 +0000   Sat, 17 Jun 2023 16:43:01 +0000   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready                True    Sat, 17 Jun 2023 16:54:49 +0000   Sat, 17 Jun 2023 16:43:45 +0000   KubeletReady                 kubelet is posting ready status. AppArmor enabled
+Addresses:
+  InternalIP:  10.0.0.124
+  Hostname:    mini3
+Capacity:
+  cpu:                4
+  ephemeral-storage:  959218776Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8013980Ki
+  pods:               110
+Allocatable:
+  cpu:                4
+  ephemeral-storage:  958170200Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             7911580Ki
+  pods:               110
+System Info:
+  Machine ID:                 4dd5ea8b61974907b452cbb6b7c87632
+  System UUID:                0830fbde-2d74-9b55-b754-ae0eca3462ed
+  Boot ID:                    6c2ca805-8493-4e24-b334-4e4e9fbbaf7a
+  Kernel Version:             5.15.0-73-generic
+  OS Image:                   Ubuntu 22.04.2 LTS
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://1.6.15
+  Kubelet Version:            v1.27.2
+  Kube-Proxy Version:         v1.27.2
+Non-terminated Pods:          (3 in total)
+  Namespace                   Name                                        CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                        ------------  ----------  ---------------  -------------  ---
+  kube-system                 calico-node-dlkjd                           250m (6%)     0 (0%)      0 (0%)           0 (0%)         15m
+  kube-system                 calico-kube-controllers-6c99c8747f-wsdzf    0 (0%)        0 (0%)      0 (0%)           0 (0%)         15m
+  kube-system                 coredns-7745f9f87f-t2lnz                    100m (2%)     0 (0%)      70Mi (0%)        170Mi (2%)     15m
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests   Limits
+  --------           --------   ------
+  cpu                350m (8%)  0 (0%)
+  memory             70Mi (0%)  170Mi (2%)
+  ephemeral-storage  0 (0%)     0 (0%)
+  hugepages-1Gi      0 (0%)     0 (0%)
+  hugepages-2Mi      0 (0%)     0 (0%)
+Events:              <none></pre>
