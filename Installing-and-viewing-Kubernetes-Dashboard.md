@@ -1,6 +1,6 @@
 As you can see it failed because Mini2 was unresponsive when I ran the commands but it worked fine after a reboot.
 
-<pre lang=bash>prodgers@mini1:~$ microk8s enable dashboard
+<pre lang=shell>prodgers@mini1:~$ microk8s enable dashboard
 Infer repository core for addon dashboard
 Enabling Kubernetes Dashboard
 Infer repository core for addon metrics-server
