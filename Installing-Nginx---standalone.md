@@ -10,3 +10,4 @@ NAME              TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
 nginx-webserver   NodePort   10.152.183.108   <none>        80:31980/TCP   37s
 prodgers@mini1:~$</pre>
 
+<img width="1560" alt="Screenshot 2023-06-17 at 6 12 59 PM" src="https://github.com/philipfromga/HomeLab/assets/24595071/50dec76c-12e7-42eb-a304-3d38ae11700b">
