@@ -1,4 +1,4 @@
-<ore lang=bash>prodgers@mini1:~$ microk8s kubectl create deployment nginx-webserver --image=nginx
+<pre lang=bash>prodgers@mini1:~$ microk8s kubectl create deployment nginx-webserver --image=nginx
 deployment.apps/nginx-webserver created
 prodgers@mini1:~$ microk8s kubectl get pods
 NAME                               READY   STATUS    RESTARTS   AGE
